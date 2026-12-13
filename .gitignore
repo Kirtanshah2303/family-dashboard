@@ -1,0 +1,8 @@
+# Never commit the Excel file or any unlocked data. Only data.enc belongs here.
+*.xlsx
+*.xls
+*.xlsm
+*.csv
+*.json
+!package.json
+.DS_Store

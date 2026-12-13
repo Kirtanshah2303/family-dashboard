@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Money at a glance</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+
+<div id="lock" class="lock">
+  <div class="card">
+    <h1>Money at a glance</h1>
+    <p class="sub">Type the family password to open.</p>
+    <form id="lockForm" autocomplete="on">
+      <input type="text" name="username" value="dashboard" autocomplete="username" class="hidden" aria-hidden="true" tabindex="-1">
+      <label for="pw" class="sub">Password</label>
+      <input id="pw" type="password" autocomplete="current-password" required>
+      <label class="check"><input id="remember" type="checkbox"> Remember on this device</label>
+      <div id="err" class="err" role="alert"></div>
+      <button id="openBtn" class="primary" type="submit" style="width:100%">Open</button>
+    </form>
+  </div>
+  <p class="foot">Your numbers are locked with this password. Without it, nobody can read them.</p>
+</div>
+
+<div id="app" class="wrap hidden"></div>
+
+<script src="js/crypto.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

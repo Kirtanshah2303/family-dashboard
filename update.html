@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Update the dashboard</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<div class="wrap" style="max-width:560px">
+  <h1 style="margin:8px 0 4px">Update the dashboard</h1>
+  <p class="sub">Your Excel file stays on this device. This page reads it, locks the numbers with your password, and gives you one small file to upload.</p>
+
+  <section class="card">
+    <h2>1. Pick your Excel file</h2>
+    <p class="sub">The finance planner, saved after your latest changes.</p>
+    <input id="file" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+    <div id="summary" class="sub" style="margin-top:10px"></div>
+  </section>
+
+  <section class="card field">
+    <h2>2. Type the password</h2>
+    <p class="sub">The same one everyone uses to open the dashboard. At least 10 characters; four random words work well.</p>
+    <form id="pwForm" autocomplete="on">
+      <input type="text" name="username" value="dashboard" autocomplete="username" class="hidden" aria-hidden="true" tabindex="-1">
+      <input id="pw1" type="password" placeholder="Password" autocomplete="new-password">
+      <input id="pw2" type="password" placeholder="Type it again" autocomplete="new-password">
+    </form>
+    <label class="check"><input id="show" type="checkbox"> Show password</label>
+  </section>
+
+  <section class="card">
+    <h2>3. Make the file</h2>
+    <button id="make" class="primary" type="button" disabled>Make data.enc</button>
+    <div id="err" class="err" role="alert" style="margin-top:8px"></div>
+    <div id="done" class="hidden">
+      <p><b>Done.</b> A file called <b>data.enc</b> was downloaded.</p>
+      <p>Now upload it to GitHub, replacing the old one:</p>
+      <p><a id="uploadLink" class="btn primary" target="_blank" rel="noopener noreferrer" href="https://github.com">Open GitHub upload page</a></p>
+      <p class="sub">Drag data.enc onto that page, then press the green <b>Commit changes</b> button. The dashboard shows the new numbers in about a minute.</p>
+    </div>
+  </section>
+  <p class="foot"><a href="./">Back to the dashboard</a></p>
+</div>
+<script src="js/xlsx.mini.min.js"></script>
+<script src="js/extract.js"></script>
+<script src="js/crypto.js"></script>
+<script src="js/update.js"></script>
+</body>
+</html>
